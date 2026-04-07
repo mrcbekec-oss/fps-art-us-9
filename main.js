@@ -41,6 +41,23 @@ document.querySelectorAll('.app-icon-wrapper').forEach(app => {
     });
 });
 
+// Modal Logic
+function openModal(id) {
+    document.getElementById('modal-overlay').classList.add('active');
+    document.getElementById(id).classList.add('active');
+}
+
+function closeModal(id) {
+    document.getElementById('modal-overlay').classList.remove('active');
+    document.getElementById(id).classList.remove('active');
+}
+
+// Close modal when clicking overlay
+document.getElementById('modal-overlay').addEventListener('click', () => {
+    document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+    document.getElementById('modal-overlay').classList.remove('active');
+});
+
 // Optimization: Prevent scrolling since it's a launcher
 document.addEventListener('touchmove', (e) => {
     if (e.target.closest('.app-grid') || e.target.closest('.dock')) return;
